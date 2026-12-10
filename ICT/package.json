@@ -1,0 +1,10 @@
+{
+  "name": "ict-innovation-center",
+  "private": true,
+  "description": "ICT Innovation Center - public site and CMS",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "site": "node server.js",
+    "cms": "node ict-cms/server.js"
+  }
+}

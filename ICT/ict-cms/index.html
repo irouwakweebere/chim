@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>ICT Innovation Center — Content Management</title>
+    <link rel="stylesheet" href="/assets/style.css">
+  </head>
+  <body>
+    <main class="signin" id="signin">
+      <form class="signin-card" id="signin-form" autocomplete="on">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">ICT</span>
+          <span class="brand-copy">
+            <strong>Content management</strong>
+            <small>ICT Innovation Center</small>
+          </span>
+        </div>
+        <h1>Sign in</h1>
+        <p class="lede">Manage the website content and the queue of requests from visitors.</p>
+
+        <label>Email
+          <input name="email" type="email" autocomplete="username" required placeholder="you@unn.edu.ng">
+        </label>
+        <label for="signin-password">Password</label>
+        <div class="password-field">
+          <input id="signin-password" name="password" type="password" autocomplete="current-password" required minlength="8" placeholder="Your password">
+          <button class="eye" type="button" data-reveal="signin-password" aria-label="Show password" aria-pressed="false" title="Show password">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+              <path class="eye-open" d="M1.5 12S5.4 5.5 12 5.5 22.5 12 22.5 12 18.6 18.5 12 18.5 1.5 12 1.5 12Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+              <circle class="eye-open" cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+              <path class="eye-shut" d="M3 3l18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              <path class="eye-shut" d="M9.9 5.8A10.6 10.6 0 0 1 12 5.5c6.6 0 10.5 6.5 10.5 6.5a17.6 17.6 0 0 1-3.3 4M6.3 7.8A17.5 17.5 0 0 0 1.5 12S5.4 18.5 12 18.5a10.4 10.4 0 0 0 3.9-.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <p class="form-status" id="signin-status" role="status" aria-live="polite"></p>
+        <!-- type="button", not "submit": a sandboxed preview pane without the
+             allow-forms permission blocks form submission outright, and the
+             click would do nothing at all. The button calls the handler
+             directly, so it works in both places. -->
+        <button class="btn btn-primary" type="button" id="signin-submit">Sign in</button>
+
+        <p class="signin-alt">First time here? <button class="linkish" type="button" id="show-register">Register</button></p>
+        <!-- href means this still works if the script has not finished loading,
+             or failed for any reason: the address itself selects the screen. -->
+        <p class="signin-alt"><a class="linkish" href="?view=forgot" id="show-forgot">Forgot your password?</a></p>
+      </form>
+
+      <!-- Step 1 of a reset: say which address to send the link to. -->
+      <form class="signin-card" id="forgot-form" autocomplete="on" hidden>
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">ICT</span>
+          <span class="brand-copy">
+            <strong>Content management</strong>
+            <small>ICT Innovation Center</small>
+          </span>
+        </div>
+        <h1>Forgot your password?</h1>
+        <p class="lede">Enter the email you registered with and we will send you a link to choose a new password.</p>
+
+        <label>Email
+          <input name="email" type="email" autocomplete="username" required maxlength="160" placeholder="you@unn.edu.ng">
+        </label>
+
+        <p class="form-status" id="forgot-status" role="status" aria-live="polite"></p>
+        <button class="btn btn-primary" type="button" id="forgot-submit">Send the link</button>
+
+        <p class="signin-alt">Remembered it? <button class="linkish" type="button" id="forgot-back">Sign in</button></p>
+      </form>
+
+      <!-- Step 2 of a reset: the page the emailed link opens. -->
+      <form class="signin-card" id="reset-form" autocomplete="off" hidden>
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">ICT</span>
+          <span class="brand-copy">
+            <strong>Content management</strong>
+            <small>ICT Innovation Center</small>
+          </span>
+        </div>
+        <h1>Choose a new password</h1>
+        <p class="lede" id="reset-who">Set a new password for your account.</p>
+
+        <label for="reset-password">New password</label>
+        <div class="password-field">
+          <input id="reset-password" name="password" type="password" autocomplete="new-password" required minlength="10" placeholder="At least 10 characters">
+          <button class="eye" type="button" data-reveal="reset-password" aria-label="Show password" aria-pressed="false" title="Show password">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+              <path class="eye-open" d="M1.5 12S5.4 5.5 12 5.5 22.5 12 22.5 12 18.6 18.5 12 18.5 1.5 12 1.5 12Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+              <circle class="eye-open" cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+              <path class="eye-shut" d="M3 3l18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              <path class="eye-shut" d="M9.9 5.8A10.6 10.6 0 0 1 12 5.5c6.6 0 10.5 6.5 10.5 6.5a17.6 17.6 0 0 1-3.3 4M6.3 7.8A17.5 17.5 0 0 0 1.5 12S5.4 18.5 12 18.5a10.4 10.4 0 0 0 3.9-.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+        <label for="reset-confirm">Type it again</label>
+        <input id="reset-confirm" name="confirm" type="password" autocomplete="new-password" required minlength="10" placeholder="The same password">
+
+        <p class="form-status" id="reset-status" role="status" aria-live="polite"></p>
+        <button class="btn btn-primary" type="button" id="reset-submit">Save the new password</button>
+
+        <p class="signin-alt"><button class="linkish" type="button" id="reset-back">Back to sign in</button></p>
+      </form>
+
+      <!-- Registration. A new person says who they are and which office they
+           work in; the director decides. They cannot sign in until then, so
+           this form ends by telling them that in plain words. -->
+      <form class="signin-card" id="register-form" autocomplete="on" hidden>
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">ICT</span>
+          <span class="brand-copy">
+            <strong>Content management</strong>
+            <small>ICT Innovation Center</small>
+          </span>
+        </div>
+        <h1>Register</h1>
+        <p class="lede">Tell us who you are and where you work. The director approves every new account, so you will be able to sign in after their approval.</p>
+
+        <label>Full name
+          <input name="name" type="text" autocomplete="name" required maxlength="120" placeholder="e.g. Peace Okafor">
+        </label>
+        <label>Email
+          <input name="email" type="email" autocomplete="username" required maxlength="160" placeholder="you@unn.edu.ng">
+        </label>
+        <label for="register-office">Your office</label>
+        <select id="register-office" name="office" required>
+          <option value="" selected disabled>Select your office</option>
+        </select>
+        <label for="register-password">Password</label>
+        <div class="password-field">
+          <input id="register-password" name="password" type="password" autocomplete="new-password" required minlength="10" placeholder="At least 10 characters">
+          <button class="eye" type="button" data-reveal="register-password" aria-label="Show password" aria-pressed="false" title="Show password">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+              <path class="eye-open" d="M1.5 12S5.4 5.5 12 5.5 22.5 12 22.5 12 18.6 18.5 12 18.5 1.5 12 1.5 12Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+              <circle class="eye-open" cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+              <path class="eye-shut" d="M3 3l18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              <path class="eye-shut" d="M9.9 5.8A10.6 10.6 0 0 1 12 5.5c6.6 0 10.5 6.5 10.5 6.5a17.6 17.6 0 0 1-3.3 4M6.3 7.8A17.5 17.5 0 0 0 1.5 12S5.4 18.5 12 18.5a10.4 10.4 0 0 0 3.9-.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <p class="form-status" id="register-status" role="status" aria-live="polite"></p>
+        <button class="btn btn-primary" type="button" id="register-submit">Request an account</button>
+
+        <p class="signin-alt">Already registered? <button class="linkish" type="button" id="show-signin">Sign in</button></p>
+      </form>
+    </main>
+
+    <div class="app" id="app" hidden>
+      <aside class="sidebar">
+        <div class="brand brand-compact">
+          <span class="brand-mark" aria-hidden="true">ICT</span>
+          <span class="brand-copy"><strong>CMS</strong><small id="db-label">-</small></span>
+        </div>
+
+        <nav class="nav" aria-label="Sections">
+          <button class="nav-item" type="button" data-view="approvals"><span aria-hidden="true">1</span> Approvals</button>
+          <button class="nav-item is-active" type="button" data-view="overview"><span aria-hidden="true">2</span> Overview</button>
+          <button class="nav-item" type="button" data-view="requests"><span aria-hidden="true">3</span> Requests</button>
+          <button class="nav-item" type="button" data-view="content"><span aria-hidden="true">4</span> Content</button>
+          <button class="nav-item" type="button" data-view="units"><span aria-hidden="true">5</span> Units</button>
+          <button class="nav-item" type="button" data-view="courses"><span aria-hidden="true">6</span> Training</button>
+          <button class="nav-item" type="button" data-view="accounts" hidden><span aria-hidden="true">7</span> Staff</button>
+        </nav>
+
+        <div class="sidebar-foot">
+          <p class="who" id="who">-</p>
+          <button class="btn btn-quiet" type="button" id="signout">Sign out</button>
+          <a class="sidebar-link" id="site-link" href="#" target="_blank" rel="noopener">View the public site ↗</a>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <h1 id="view-title">Overview</h1>
+            <p class="lede" id="view-lede">What needs attention.</p>
+          </div>
+          <p class="save-state" id="save-state" role="status" aria-live="polite"></p>
+        </header>
+
+        <section class="view" id="view-approvals" hidden></section>
+        <section class="view" id="view-overview"></section>
+        <section class="view" id="view-requests" hidden></section>
+        <section class="view" id="view-content" hidden></section>
+        <section class="view" id="view-units" hidden></section>
+        <section class="view" id="view-courses" hidden></section>
+        <section class="view" id="view-accounts" hidden></section>
+      </main>
+    </div>
+
+    <script src="/assets/app.js"></script>
+  </body>
+</html>
